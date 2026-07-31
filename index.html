@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemetaan Profil Pola Pikir Bertumbuh</title>
+<meta name="description" content="Instrumen pemetaan profil pola pikir bertumbuh (growth mindset) — 20 soal, 20 menit.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper:   '#F5F7F1',
+          ink:     '#17241D',
+          moss:    '#1F7A5C',
+          mossdeep:'#123F30',
+          bloom:   '#FF6B4A',
+          bloomdeep:'#D8492E',
+          mist:    '#E1EFE6',
+          stone:   '#5B6B63',
+          line:    '#CFE0D5',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Manrope', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-paper text-ink font-body antialiased min-h-screen flex flex-col">
+
+<!-- decorative growth backdrop -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+  <div class="growth-glow growth-glow--a"></div>
+  <div class="growth-glow growth-glow--b"></div>
+</div>
+
+<header class="w-full px-5 sm:px-8 py-5 flex items-center justify-between">
+  <div class="flex items-center gap-2.5">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+      <path d="M15 27V13" stroke="#1F7A5C" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M15 17c0-5 4-8 9-8-1 5-4 8-9 8Z" fill="#8FCBAA"/>
+      <path d="M15 13c0-5-4-8-9-8 1 5 4 8 9 8Z" fill="#1F7A5C"/>
+    </svg>
+    <span class="font-display font-semibold tracking-tight text-[15px] sm:text-base text-mossdeep">Pola Pikir Bertumbuh</span>
+  </div>
+  <span id="app-timer" class="hidden items-center gap-1.5 font-mono text-xs sm:text-sm text-stone bg-white/70 border border-line rounded-full px-3 py-1.5">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg>
+    <span id="timer-value">20:00</span>
+  </span>
+</header>
+
+<main class="flex-1 flex flex-col items-center px-5 sm:px-8 pb-16">
+
+  <!-- ============ INTRO VIEW ============ -->
+  <section id="view-intro" class="w-full max-w-2xl">
+    <div class="pt-6 sm:pt-10 pb-2 reveal-up">
+      <p class="font-mono text-xs tracking-[0.2em] uppercase text-moss mb-4">Instrumen Paket 20 Soal &middot; 20 Menit</p>
+      <h1 class="font-display text-[2.4rem] leading-[1.05] sm:text-6xl font-semibold text-mossdeep">
+        Pemetaan Profil<br><em class="italic text-bloom not-italic-fallback">Pola Pikir Bertumbuh</em>
+      </h1>
+      <p class="mt-5 text-stone text-[15px] sm:text-base leading-relaxed max-w-xl">
+        Setiap kemampuan bisa berupa akar yang tetap, atau tunas yang terus tumbuh. Jawab 20 pernyataan berikut sejujur-jujurnya untuk memetakan ke arah mana keyakinan Anda condong &mdash; <em>fixed</em> atau <em>growth</em> mindset.
+      </p>
+    </div>
+
+    <div class="mt-8 grid sm:grid-cols-2 gap-4 reveal-up reveal-up--delay-1">
+      <label class="block">
+        <span class="text-xs font-semibold text-stone uppercase tracking-wide">Nama Lengkap</span>
+        <input id="input-nama" type="text" placeholder="Tulis nama Anda" autocomplete="name"
+          class="mt-1.5 w-full rounded-xl border border-line bg-white/80 px-4 py-3 text-[15px] outline-none focus:ring-2 focus:ring-moss/40 focus:border-moss transition">
+      </label>
+      <label class="block">
+        <span class="text-xs font-semibold text-stone uppercase tracking-wide">Instansi</span>
+        <input id="input-instansi" type="text" placeholder="Tulis instansi Anda" autocomplete="organization"
+          class="mt-1.5 w-full rounded-xl border border-line bg-white/80 px-4 py-3 text-[15px] outline-none focus:ring-2 focus:ring-moss/40 focus:border-moss transition">
+      </label>
+    </div>
+    <p id="intro-error" class="hidden mt-3 text-sm text-bloomdeep font-medium">Mohon isi nama lengkap dan instansi terlebih dahulu.</p>
+
+    <button id="btn-start" class="mt-7 group inline-flex items-center gap-2.5 bg-mossdeep hover:bg-moss text-paper font-semibold rounded-full pl-6 pr-5 py-3.5 transition-all shadow-[0_8px_24px_-8px_rgba(18,63,48,0.5)] hover:shadow-[0_10px_28px_-6px_rgba(18,63,48,0.55)] active:scale-[0.98] reveal-up reveal-up--delay-2">
+      Mulai Pemetaan
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+
+    <div class="mt-10 flex items-center gap-3 text-xs text-stone reveal-up reveal-up--delay-2">
+      <span class="h-px flex-1 bg-line"></span>
+      <span>4 pilihan jawaban &middot; skala Sangat Setuju &ndash; Sangat Tidak Setuju</span>
+      <span class="h-px flex-1 bg-line"></span>
+    </div>
+  </section>
+
+  <!-- ============ ASSESSMENT VIEW ============ -->
+  <section id="view-assessment" class="hidden w-full max-w-2xl">
+    <div class="sticky top-0 z-10 -mx-5 sm:mx-0 px-5 sm:px-0 pt-2 pb-4 bg-paper/90 backdrop-blur">
+      <div class="flex items-center justify-between mb-2">
+        <span id="step-label" class="font-mono text-xs text-stone">Bagian 1 dari 5</span>
+        <span id="answered-label" class="font-mono text-xs text-moss font-medium">0 / 20 terjawab</span>
+      </div>
+      <div class="h-2 w-full bg-mist rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-moss to-bloom rounded-full transition-all duration-500 ease-out" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="question-list" class="flex flex-col gap-4"></div>
+
+    <div class="mt-8 mb-4 flex items-center justify-between gap-3">
+      <button id="btn-prev" class="inline-flex items-center gap-1.5 text-stone hover:text-ink font-semibold text-sm rounded-full px-4 py-2.5 disabled:opacity-0 disabled:pointer-events-none transition">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Kembali
+      </button>
+      <button id="btn-next" class="inline-flex items-center gap-2 bg-mossdeep hover:bg-moss text-paper font-semibold rounded-full pl-5 pr-4 py-3 transition active:scale-[0.98]">
+        <span id="btn-next-label">Lanjut</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT VIEW ============ -->
+  <section id="view-result" class="hidden w-full max-w-2xl">
+    <div id="result-card" class="reveal-up">
+      <p class="font-mono text-xs tracking-[0.2em] uppercase text-moss mb-2">Hasil Pemetaan</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-mossdeep mb-6">Profil Pola Pikir Anda</h2>
+
+      <div class="rounded-3xl border border-line bg-white/70 p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 mb-5 border-b border-line">
+          <div>
+            <span class="text-[11px] uppercase tracking-wide text-stone font-semibold">Nama</span>
+            <p id="result-nama" class="font-display text-lg font-medium">&mdash;</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] uppercase tracking-wide text-stone font-semibold">Instansi</span>
+            <p id="result-instansi" class="font-display text-lg font-medium">&mdash;</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center text-center py-2">
+          <span class="text-[11px] uppercase tracking-wide text-stone font-semibold">Skor Total</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="result-score" class="font-mono text-6xl sm:text-7xl font-semibold text-mossdeep">0</span>
+            <span class="font-mono text-lg text-stone">/ 60</span>
+          </div>
+          <span id="result-badge" class="mt-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-semibold text-sm text-white"></span>
+          <p id="result-desc" class="mt-4 text-stone text-[15px] leading-relaxed max-w-md"></p>
+        </div>
+
+        <!-- Signature: Growth Spectrum gauge -->
+        <div class="mt-8">
+          <div class="flex justify-between text-[11px] font-mono uppercase tracking-wide text-stone mb-2">
+            <span>Fixed</span><span>Growth</span>
+          </div>
+          <div class="relative h-4 rounded-full overflow-hidden flex" id="spectrum-track">
+            <div class="flex-1 seg-f"></div>
+            <div class="flex-1 seg-fg"></div>
+            <div class="flex-1 seg-gf"></div>
+            <div class="flex-1 seg-g"></div>
+            <div id="spectrum-marker" class="sprout-marker" style="left:0%">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21V9" stroke="#123F30" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M12 13c0-4 3-6.5 7-6.5-.8 4-3 6.5-7 6.5Z" fill="#1F7A5C"/>
+                <path d="M12 9c0-4-3-6.5-7-6.5.8 4 3 6.5 7 6.5Z" fill="#8FCBAA"/>
+              </svg>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 text-center mt-2">
+            <span class="font-mono text-[10px] sm:text-[11px] text-stone">0&ndash;20</span>
+            <span class="font-mono text-[10px] sm:text-[11px] text-stone">21&ndash;33</span>
+            <span class="font-mono text-[10px] sm:text-[11px] text-stone">34&ndash;44</span>
+            <span class="font-mono text-[10px] sm:text-[11px] text-stone">45&ndash;60</span>
+          </div>
+          <div class="grid grid-cols-4 text-center mt-0.5">
+            <span class="font-display text-xs font-semibold">F</span>
+            <span class="font-display text-xs font-semibold">FG</span>
+            <span class="font-display text-xs font-semibold">GF</span>
+            <span class="font-display text-xs font-semibold">G</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-scores breakdown -->
+      <div class="mt-5 grid grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-line bg-white/70 p-5">
+          <p class="text-[11px] uppercase tracking-wide text-stone font-semibold mb-1">Skor Growth</p>
+          <p class="font-mono text-2xl font-semibold text-moss"><span id="score-growth">0</span><span class="text-sm text-stone"> / 30</span></p>
+        </div>
+        <div class="rounded-2xl border border-line bg-white/70 p-5">
+          <p class="text-[11px] uppercase tracking-wide text-stone font-semibold mb-1">Skor Fixed (dibalik)</p>
+          <p class="font-mono text-2xl font-semibold text-bloomdeep"><span id="score-fixed">0</span><span class="text-sm text-stone"> / 30</span></p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3 print:hidden">
+        <button id="btn-print" class="inline-flex items-center gap-2 bg-mossdeep hover:bg-moss text-paper font-semibold rounded-full px-5 py-3 transition active:scale-[0.98]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+          Cetak PDF
+        </button>
+        <button id="btn-restart" class="inline-flex items-center gap-2 bg-white border border-line hover:border-moss text-ink font-semibold rounded-full px-5 py-3 transition active:scale-[0.98]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.6 5.6L1 10m22 4-4.6 4.4A9 9 0 0 1 3.51 15"/></svg>
+          Ulangi
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="w-full px-5 sm:px-8 py-6 text-center text-xs text-stone print:hidden">
+  Pemetaan Profil Pola Pikir Bertumbuh &middot; berbasis kerangka Implicit Theories of Intelligence (Dweck)
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
